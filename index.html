@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Streaming - Modern Music Player</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="logo">
+        <i class="icon-music"></i>
+        <span>MusicFlow</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('songs')">Songs</a></li>
+        <li><a href="#" onclick="showSection('playlists')">Playlists</a></li>
+        <li><a href="#" onclick="showSection('favorites')">Favorites</a></li>
+      </ul>
+      <div class="nav-user">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search songs...">
+        <div class="user-menu">
+          <img id="userAvatar" src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+          <div class="dropdown-menu">
+            <a href="#" onclick="showSection('profile')">Profile</a>
+            <a href="#" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Library</h3>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" onclick="showSection('home')" class="active"><i class="icon-home"></i> Home</a></li>
+      <li><a href="#" onclick="showSection('trending')"><i class="icon-fire"></i> Trending</a></li>
+      <li><a href="#" onclick="showSection('recommended')"><i class="icon-star"></i> Recommended</a></li>
+      <li><a href="#" onclick="showSection('recently-played')"><i class="icon-clock"></i> Recently Played</a></li>
+      <li><a href="#" onclick="showSection('favorites')"><i class="icon-heart"></i> Favorites</a></li>
+      <li><a href="#" onclick="showSection('playlists')"><i class="icon-list"></i> Playlists</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button onclick="showSection('upload')" class="upload-btn">+ Upload Music</button>
+      <button onclick="showSection('admin')" class="admin-btn" id="adminBtn" style="display:none;">Admin Panel</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Auth Section -->
+    <section id="auth-section" class="section active">
+      <div class="auth-container">
+        <div class="auth-box">
+          <h1>Welcome to MusicFlow</h1>
+          <p>Your favorite music streaming platform</p>
+          
+          <!-- Login Form -->
+          <div id="login-form" class="auth-form active">
+            <h2>Login</h2>
+            <input type="email" id="loginEmail" placeholder="Email" class="input-field">
+            <input type="password" id="loginPassword" placeholder="Password" class="input-field">
+            <button onclick="login()" class="btn-primary">Login</button>
+            <p>Don't have an account? <a href="#" onclick="toggleAuthForm()">Register</a></p>
+          </div>
+
+          <!-- Register Form -->
+          <div id="register-form" class="auth-form">
+            <h2>Register</h2>
+            <input type="text" id="registerName" placeholder="Full Name" class="input-field">
+            <input type="email" id="registerEmail" placeholder="Email" class="input-field">
+            <input type="password" id="registerPassword" placeholder="Password" class="input-field">
+            <input type="password" id="registerConfirmPassword" placeholder="Confirm Password" class="input-field">
+            <button onclick="register()" class="btn-primary">Register</button>
+            <p>Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home Section -->
+    <section id="home-section" class="section">
+      <div class="section-header">
+        <h2>Welcome back!</h2>
+        <p>Discover your next favorite song</p>
+      </div>
+      
+      <div class="featured-section">
+        <h3>Trending Now</h3>
+        <div class="songs-grid" id="trendingGrid"></div>
+      </div>
+
+      <div class="featured-section">
+        <h3>Recommended For You</h3>
+        <div class="songs-grid" id="recommendedGrid"></div>
+      </div>
+    </section>
+
+    <!-- Songs Section -->
+    <section id="songs-section" class="section">
+      <div class="section-header">
+        <h2>All Songs</h2>
+        <div class="filter-controls">
+          <input type="text" id="songSearch" placeholder="Search songs..." class="input-field">
+          <select id="genreFilter" class="input-field">
+            <option value="">All Genres</option>
+            <option value="General">General</option>
+            <option value="Pop">Pop</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+            <option value="Rock">Rock</option>
+            <option value="Jazz">Jazz</option>
+          </select>
+        </div>
+      </div>
+      <div class="songs-grid" id="songsGrid"></div>
+      <div class="pagination" id="songsPagination"></div>
+    </section>
+
+    <!-- Playlists Section -->
+    <section id="playlists-section" class="section">
+      <div class="section-header">
+        <h2>Playlists</h2>
+        <button onclick="openCreatePlaylistModal()" class="btn-primary">+ Create Playlist</button>
+      </div>
+      <div class="playlists-grid" id="playlistsGrid"></div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favorites-section" class="section">
+      <div class="section-header">
+        <h2>Favorite Songs</h2>
+      </div>
+      <div class="songs-list" id="favoritesList"></div>
+    </section>
+
+    <!-- Recently Played Section -->
+    <section id="recently-played-section" class="section">
+      <div class="section-header">
+        <h2>Recently Played</h2>
+        <button onclick="clearRecentlyPlayed()" class="btn-secondary">Clear History</button>
+      </div>
+      <div class="songs-list" id="recentlyPlayedList"></div>
+    </section>
+
+    <!-- Trending Section -->
+    <section id="trending-section" class="section">
+      <div class="section-header">
+        <h2>Trending Songs</h2>
+      </div>
+      <div class="songs-list" id="trendingList"></div>
+    </section>
+
+    <!-- Recommended Section -->
+    <section id="recommended-section" class="section">
+      <div class="section-header">
+        <h2>Recommended For You</h2>
+      </div>
+      <div class="songs-list" id="recommendedList"></div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload-section" class="section">
+      <div class="upload-container">
+        <h2>Upload Music</h2>
+        <form id="uploadForm" onsubmit="handleUploadSong(event)" class="upload-form">
+          <div class="form-group">
+            <label>Song Title</label>
+            <input type="text" id="songTitle" required class="input-field">
+          </div>
+          <div class="form-group">
+            <label>Artist</label>
+            <input type="text" id="songArtist" required class="input-field">
+          </div>
+          <div class="form-group">
+            <label>Album</label>
+            <input type="text" id="songAlbum" class="input-field">
+          </div>
+          <div class="form-group">
+            <label>Genre</label>
+            <select id="songGenre" class="input-field">
+              <option value="General">General</option>
+              <option value="Pop">Pop</option>
+              <option value="Hip-Hop">Hip-Hop</option>
+              <option value="Rock">Rock</option>
+              <option value="Jazz">Jazz</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Song File (MP3, WAV, OGG)</label>
+            <input type="file" id="songFile" accept=".mp3, .wav, .ogg, audio/*" required class="input-field">
+          </div>
+          <div class="form-group">
+            <label>Cover Art (Optional)</label>
+            <input type="file" id="coverArt" accept="image/*" class="input-field">
+          </div>
+          <button type="submit" class="btn-primary">Upload Song</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile-section" class="section">
+      <div class="profile-container">
+        <h2>User Profile</h2>
+        <div class="profile-info">
+          <img id="profileAvatar" src="https://via.placeholder.com/100" alt="Profile" class="profile-image">
+          <div class="profile-details">
+            <p><strong>Name:</strong> <span id="profileName"></span></p>
+            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+            <button onclick="logout()" class="btn-danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin-section" class="section">
+      <div class="admin-container">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-stats">
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <p id="totalUsers">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Songs</h3>
+            <p id="totalSongs">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Admin Users</h3>
+            <p id="adminUsers">0</p>
+          </div>
+        </div>
+        
+        <div class="admin-section">
+          <h3>Users Management</h3>
+          <div class="users-list" id="adminUsersList"></div>
+        </div>
+
+        <div class="admin-section">
+          <h3>Recent Uploads</h3>
+          <div class="songs-list" id="adminSongsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Music Player -->
+  <div class="music-player">
+    <div class="player-container">
+      <!-- Album Art -->
+      <div class="player-album">
+        <img id="playerAlbumArt" src="https://via.placeholder.com/200" alt="Album Art">
+      </div>
+
+      <!-- Player Info -->
+      <div class="player-info">
+        <h3 id="playerTitle">No song playing</h3>
+        <p id="playerArtist">Unknown Artist</p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="player-progress">
+        <span id="currentTime">0:00</span>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progressBar"></div>
+          <input type="range" id="progressSlider" min="0" max="100" value="0" class="progress-slider">
+        </div>
+        <span id="duration">0:00</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="player-controls">
+        <button onclick="toggleShuffle()" class="control-btn" id="shuffleBtn" title="Shuffle">
+          <i class="icon-shuffle"></i>
+        </button>
+        <button onclick="previousSong()" class="control-btn" title="Previous">
+          <i class="icon-prev"></i>
+        </button>
+        <button onclick="togglePlayPause()" class="control-btn play-btn" id="playBtn" title="Play/Pause">
+          <i class="icon-play"></i>
+        </button>
+        <button onclick="nextSong()" class="control-btn" title="Next">
+          <i class="icon-next"></i>
+        </button>
+        <button onclick="toggleRepeat()" class="control-btn" id="repeatBtn" title="Repeat">
+          <i class="icon-repeat"></i>
+        </button>
+      </div>
+
+      <!-- Volume Control -->
+      <div class="player-volume">
+        <i class="icon-volume"></i>
+        <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+      </div>
+
+      <!-- Queue -->
+      <div class="player-queue">
+        <i class="icon-list"></i>
+        <span id="queueCount">0</span>
+      </div>
+
+      <!-- Favorite -->
+      <button onclick="toggleFavoriteCurrent()" class="control-btn" id="favoriteBtn" title="Add to Favorites">
+        <i class="icon-heart"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Modals -->
+  <!-- Create Playlist Modal -->
+  <div id="createPlaylistModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('createPlaylistModal')">&times;</span>
+      <h2>Create Playlist</h2>
+      <form id="createPlaylistForm" onsubmit="handleCreatePlaylist(event)">
+        <input type="text" id="playlistName" placeholder="Playlist Name" required class="input-field">
+        <textarea id="playlistDescription" placeholder="Description (optional)" class="input-field"></textarea>
+        <button type="submit" class="btn-primary">Create</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Playlist Details Modal -->
+  <div id="playlistModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('playlistModal')">&times;</span>
+      <h2 id="playlistModalTitle">Playlist</h2>
+      <div class="songs-list" id="playlistModalSongs"></div>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div id="loadingSpinner" class="spinner"></div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "music-streaming-frontend",
+  "version": "1.0.0",
+  "description": "Modern Music Streaming Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 3000"
+  },
+  "keywords": [
+    "music",
+    "streaming",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT"
+}

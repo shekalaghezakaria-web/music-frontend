@@ -1,0 +1,472 @@
+/* Responsive Design */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .navbar-container {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .search-box {
+    width: 200px;
+  }
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-container {
+    margin-left: 200px;
+    padding: 20px;
+  }
+
+  .songs-grid,
+  .playlists-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+  }
+
+  .player-container {
+    padding: 0 20px;
+    gap: 15px;
+  }
+
+  .player-album {
+    width: 70px;
+    height: 70px;
+  }
+
+  .music-player {
+    height: 90px;
+  }
+
+  .main-container {
+    height: calc(100vh - 160px);
+  }
+}
+
+/* Mobile - Medium */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 10px 0;
+  }
+
+  .search-box {
+    width: 100%;
+    order: 2;
+  }
+
+  .nav-user {
+    order: 1;
+  }
+
+  .navbar {
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--tertiary-color);
+    padding: 10px 0;
+    top: 70px;
+    max-height: 100px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .sidebar-menu {
+    display: flex;
+    margin-bottom: 0;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .sidebar-menu li {
+    min-width: max-content;
+  }
+
+  .sidebar-menu a {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .main-container {
+    margin-left: 0;
+    margin-top: 170px;
+    height: calc(100vh - 270px);
+    padding: 15px;
+  }
+
+  .songs-grid,
+  .playlists-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .section-header h2 {
+    font-size: 24px;
+  }
+
+  .filter-controls {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .filter-controls input,
+  .filter-controls select {
+    width: 100%;
+  }
+
+  .auth-box {
+    padding: 30px 20px;
+  }
+
+  .player-container {
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .player-album {
+    width: 60px;
+    height: 60px;
+    order: 1;
+  }
+
+  .player-info {
+    width: 100%;
+    order: 2;
+  }
+
+  .player-info h3 {
+    font-size: 12px;
+  }
+
+  .player-info p {
+    font-size: 10px;
+  }
+
+  .player-progress {
+    width: 100%;
+    order: 3;
+  }
+
+  .player-controls {
+    order: 4;
+    gap: 15px;
+  }
+
+  .player-volume {
+    order: 5;
+  }
+
+  .player-queue {
+    order: 6;
+  }
+
+  #favoriteBtn {
+    order: 7;
+  }
+
+  .music-player {
+    height: auto;
+    padding: 10px;
+  }
+
+  .control-btn {
+    font-size: 16px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .control-btn.play-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .song-item {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .song-item-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .upload-form,
+  .profile-info {
+    padding: 20px;
+  }
+
+  .profile-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .toast-container {
+    right: 10px;
+    bottom: 110px;
+    max-width: 90vw;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+}
+
+/* Mobile - Small */
+@media (max-width: 480px) {
+  .logo span {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+  }
+
+  .section-header p {
+    display: none;
+  }
+
+  .songs-grid,
+  .playlists-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+  }
+
+  .card-title,
+  .card-subtitle {
+    font-size: 12px;
+  }
+
+  .card-btn {
+    font-size: 10px;
+    padding: 4px;
+  }
+
+  .auth-box h1 {
+    font-size: 24px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .card-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .input-field {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .songs-list {
+    gap: 10px;
+  }
+
+  .song-item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .song-item-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .player-progress span {
+    font-size: 10px;
+  }
+
+  .player-volume {
+    display: none;
+  }
+
+  .control-btn {
+    font-size: 14px;
+  }
+
+  .control-btn.play-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card p {
+    font-size: 24px;
+  }
+}
+
+/* Landscape Mode */
+@media (max-height: 600px) and (orientation: landscape) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-container {
+    margin-left: 0;
+    margin-top: 70px;
+    height: calc(100vh - 170px);
+  }
+
+  .music-player {
+    height: 80px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .navbar,
+  .sidebar,
+  .music-player,
+  .player-controls,
+  .filter-controls {
+    display: none;
+  }
+
+  .main-container {
+    margin: 0;
+    height: auto;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+}
+
+/* Dark Mode Support (Already implemented via CSS variables) */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #0d0d0d 100%);
+  }
+}
+
+/* Light Mode Support */
+@media (prefers-color-scheme: light) {
+  :root {
+    --primary-color: #1db954;
+    --secondary-color: #f5f5f5;
+    --tertiary-color: #e0e0e0;
+    --text-primary: #191414;
+    --text-secondary: #666666;
+    --accent-color: #1ed760;
+  }
+
+  .navbar,
+  .sidebar {
+    background: rgba(245, 245, 245, 0.95);
+    border-color: var(--tertiary-color);
+    color: var(--text-primary);
+  }
+
+  .search-box {
+    background: white;
+    border-color: var(--tertiary-color);
+  }
+
+  .input-field {
+    background: white;
+    color: var(--text-primary);
+  }
+
+  .modal-content {
+    background: white;
+  }
+
+  .toast {
+    background: white;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: more) {
+  :root {
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  button,
+  .input-field,
+  .card-btn {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Touch Device Optimization */
+@media (hover: none) and (pointer: coarse) {
+  .card-actions,
+  .dropdown-menu {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .control-btn {
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 14px 28px;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  input[type="range"] {
+    height: 30px;
+  }
+}
