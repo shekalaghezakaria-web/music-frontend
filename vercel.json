@@ -1,0 +1,33 @@
+{
+  "buildCommand": "npm run build || echo 'No build needed'",
+  "outputDirectory": ".",
+  "env": {
+    "REACT_APP_API_URL": "https://music-backend-4o7y.onrender.com/api"
+  },
+  "headers": [
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
