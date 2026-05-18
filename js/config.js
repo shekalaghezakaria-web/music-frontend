@@ -1,5 +1,18 @@
 // API Configuration
-const API_BASE_URL = "https://music-backend-4o7y.onrender.com/api";
+const REMOTE_API_URL = "https://music-backend-4o7y.onrender.com/api";
+const LOCAL_API_URL = "http://localhost:5005/api";
+
+const API_BASE_URL = (() => {
+  const params = new URLSearchParams(window.location.search);
+  const useLocalApi = params.get('useLocalApi') === 'true';
+
+  // Default to the Render backend in production and Vercel environments.
+  // Use ?useLocalApi=true locally only when you explicitly want the local backend.
+  return useLocalApi ? LOCAL_API_URL : REMOTE_API_URL;
+})();
+
+console.log('[config] API_BASE_URL:', API_BASE_URL, 'hostname:', window.location.hostname);
+
 // Local Storage Keys
 const STORAGE_KEYS = {
   token: 'music_token',
